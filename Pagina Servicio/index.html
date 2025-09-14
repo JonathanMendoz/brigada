@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neurobiología de la Ansiedad — Interactivo</title>
+  <style>
+    /* ====== Reset / base ====== */
+    :root{
+      --bg:#fbfbff; --card:#ffffff; --muted:#556; --accent:#3b82f6;
+      --glass: rgba(255,255,255,0.75);
+      --success: #16a34a; --danger:#ef4444; --soft:#eef2ff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%); color: #0f172a;
+      -webkit-font-smoothing:antialiased;
+    }
+    .container{max-width:1100px;margin:28px auto;padding:18px;gap:18px;display:flex;flex-direction:column}
+    h1{margin:0;font-size:1.6rem}
+    .row{display:flex;gap:18px;flex-wrap:wrap}
+    .card{background:var(--card);padding:14px;border-radius:14px;box-shadow:0 6px 24px rgba(12,20,40,0.06);flex:1;min-width:260px}
+    .small{font-size:0.9rem;color:var(--muted)}
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    /* brain map area */
+    .map-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .brain-card{flex:1;min-width:320px}
+    svg{width:100%;height:auto;display:block}
+    .region{cursor:pointer;transition:transform .15s ease}
+    .region:hover{transform:translateY(-4px) scale(1.03)}
+    .info{margin-top:8px}
+    /* sliders */
+    .slider-row{display:flex;flex-direction:column;gap:12px}
+    .range{width:100%}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--soft);font-weight:600}
+    /* gauge */
+    .gauge-wrap{display:flex;align-items:center;gap:12px;flex-direction:column}
+    .gauge{width:220px;height:220px}
+    .score{font-size:1.6rem;font-weight:700}
+    /* videos */
+    .videos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    iframe{border-radius:10px;border:0;width:100%;height:220px}
+    /* quiz */
+    .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .opt{padding:10px;border-radius:10px;border:1px solid #e6edf7;background:#fff;cursor:pointer}
+    .opt:hover{box-shadow:0 6px 18px rgba(59,130,246,0.08)}
+    .opt.correct{background:rgba(34,197,94,0.1);border-color:#86efac}
+    .opt.wrong{background:rgba(239,68,68,0.06);border-color:#fca5a5}
+    /* responsive */
+    @media (max-width:900px){
+      .videos-grid{grid-template-columns:1fr}
+      .row{flex-direction:column}
+    }
+    /* cloud-like titles */
+    .cloud-title{display:inline-block;padding:8px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,0.03);font-weight:700}
+    /* footer */
+    footer{margin-top:18px;font-size:0.85rem;color:#334155;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">NA</div>
+        <div>
+          <h1>Neurobiología de la Ansiedad</h1>
+          <div class="small">Interactivo • mapas • videos • simulador</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="badge">Responsivo</div>
+        <div class="badge">Interactivo</div>
+        <a href="inicio.html">⬅ Menú</a>
+      </div>
+    </header>
+
+    <!-- HERO / MAP + SIM -->
+    <section class="row">
+      <div class="card brain-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><span class="cloud-title">Mapa cerebral</span><div class="small">Haz clic en una región</div></div>
+          <div class="small">Versión simple (puedes mejorar SVG)</div>
+        </div>
+
+        <!-- SVG BRAIN (simplified) -->
+        <div style="margin-top:12px">
+          <svg viewBox="0 0 100 60" id="brainSvg" role="img" aria-label="Mapa simplificado del cerebro">
+            <defs>
+              <radialGradient id="g" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="100%" stop-color="#c7d2fe" />
+              </radialGradient>
+            </defs>
+            <!-- brain silhouette -->
+            <path d="M20,35 C18,20 30,10 44,12 C48,8 56,8 62,12 C72,10 82,20 80,35 C82,44 76,52 66,52 C62,56 54,56 48,52 C40,56 30,56 24,50 C22,46 20,42 20,35 Z" fill="url(#g)" stroke="#567" stroke-width="0.5"/>
+            <!-- interactive points -->
+            <circle class="region" id="amygdala" cx="62" cy="22" r="2.2" fill="#60a5fa" data-name="Amígdala" data-txt="Regula alarma y respuestas de miedo; conecta con hipotálamo y tallo."></circle>
+            <text x="64" y="20" font-size="2.2" fill="#0f172a">Amígdala</text>
+
+            <circle class="region" id="locus" cx="52" cy="18" r="1.9" fill="#34d399" data-name="Locus cerúleos" data-txt="Principal núcleo de noradrenalina (alerta y vigilancia)."></circle>
+            <text x="54" y="17" font-size="1.6" fill="#0f172a">Locus</text>
+
+            <circle class="region" id="thalamus" cx="58" cy="30" r="1.7" fill="#fbbf24" data-name="Tálamo" data-txt="Relevo sensorial hacia la corteza y amígdala."></circle>
+            <text x="60" y="30" font-size="1.6" fill="#0f172a">Tálamo</text>
+
+            <circle class="region" id="hypoth" cx="56" cy="38" r="1.9" fill="#f472b6" data-name="Hipotálamo" data-txt="Regula eje del estrés y respuestas autonómicas (CRF, cortisol)."></circle>
+            <text x="58" y="38" font-size="1.6" fill="#0f172a">Hipotálamo</text>
+
+            <circle class="region" id="pag" cx="44" cy="44" r="1.9" fill="#a78bfa" data-name="PAG" data-txt="Sustancia gris periacueductal: escape y congelamiento según la vía."></circle>
+            <text x="46" y="44" font-size="1.6" fill="#0f172a">PAG</text>
+
+            <circle class="region" id="hipp" cx="70" cy="38" r="1.7" fill="#22d3ee" data-name="Hipocampo" data-txt="Memoria contextual; receptores 5HT-1A; modula ansiedad."></circle>
+            <text x="72" y="38" font-size="1.6" fill="#0f172a">Hipocampo</text>
+
+            <circle class="region" id="ofc" cx="76" cy="26" r="1.7" fill="#fb7185" data-name="Corteza orbitofrontal" data-txt="Evalúa significado emocional y planifica respuestas."></circle>
+            <text x="78" y="26" font-size="1.6" fill="#0f172a">OFC</text>
+          </svg>
+
+          <div class="info">
+            <strong id="regionTitle">Selecciona una región</strong>
+            <p id="regionText" class="small">Haz clic en cualquiera de las nubes (puntos) del mapa para ver la función.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- right column: simulator + gauge -->
+      <div class="card" style="min-width:320px;max-width:400px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><span class="cloud-title">Simulador</span><div class="small">Ajusta neurotransmisores</div></div>
+          <div class="small">Modelo didáctico</div>
+        </div>
+
+        <div style="margin-top:12px" class="slider-row">
+          <label><strong>Noradrenalina (NA)</strong> <span id="naBadge" class="badge" style="float:right">55</span></label>
+          <input id="na" class="range" type="range" min="0" max="100" value="55"/>
+
+          <label><strong>Serotonina (5-HT)</strong> <span id="htBadge" class="badge" style="float:right">50</span></label>
+          <input id="ht" class="range" type="range" min="0" max="100" value="50"/>
+
+          <label><strong>GABA</strong> <span id="gabaBadge" class="badge" style="float:right">45</span></label>
+          <input id="gaba" class="range" type="range" min="0" max="100" value="45"/>
+        </div>
+
+        <div style="margin-top:16px" class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 200 200" id="gaugeSvg" aria-hidden="true">
+            <!-- background circle -->
+            <defs>
+              <linearGradient id="gradGauge" x1="0" x2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="86" fill="#f8fafc" stroke="#e6eefb" stroke-width="4"></circle>
+            <!-- arc (dynamic) -->
+            <path id="gaugeArc" fill="none" stroke="url(#gradGauge)" stroke-width="14" stroke-linecap="round"></path>
+            <!-- center -->
+            <circle cx="100" cy="100" r="58" fill="#fff"></circle>
+            <text x="100" y="98" text-anchor="middle" font-size="20" font-weight="700" id="scoreText">50</text>
+            <text x="100" y="118" text-anchor="middle" font-size="12" fill="#475569">Índice estimado</text>
+          </svg>
+          <div class="small">Este medidor es ilustrativo y no clínico.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Symptoms + Videos -->
+    <section class="row">
+      <div class="card" style="flex:1">
+        <div><span class="cloud-title">Síntomas</span> <div class="small">Tres niveles</div></div>
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:160px">
+            <h3>Fisiológicos</h3>
+            <ul>
+              <li>Taquicardia</li>
+              <li>Sudoración</li>
+              <li>Tensión muscular</li>
+              <li>Insomnio</li>
+            </ul>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <h3>Cognitivos</h3>
+            <ul>
+              <li>Preocupación</li>
+              <li>Pensamientos de peligro</li>
+              <li>Dificultad de concentración</li>
+            </ul>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <h3>Conductuales</h3>
+            <ul>
+              <li>Evitación</li>
+              <li>Inquietud</li>
+              <li>Rendimiento afectado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="min-width:320px;max-width:460px">
+        <div><span class="cloud-title">Videos sugeridos</span><div class="small">Reemplaza por IDs o playlists</div></div>
+        <div style="margin-top:12px" class="videos-grid">
+          <!-- Embed example: using search-based embed (YouTube supports listType search embedding but you can replace with specific video IDs) -->
+          <iframe src="https://www.youtube.com/embed?listType=search&list=neurobiología de la ansiedad" title="Busqueda: neurobiología de la ansiedad" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+          <iframe src="https://www.youtube.com/embed?listType=search&list=amígdala ansiedad español" title="Busqueda: amígdala ansiedad" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+          <iframe src="https://www.youtube.com/embed/d1f4lKcd8xA" title="Ejemplo - explicacion amigdala (ejemplo)" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+          <iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" title="Ejemplo - neurociencia (ejemplo)" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + Quiz -->
+    <section class="row">
+      <div class="card" style="flex:1">
+        <div><span class="cloud-title">Preguntas frecuentes</span><div class="small">Respuestas cortas</div></div>
+        <div style="margin-top:12px">
+          <details style="margin-bottom:8px"><summary><strong>¿Ansiedad = miedo?</strong></summary><div class="small" style="margin-top:6px">No. El miedo es respuesta a un peligro presente; la ansiedad anticipa posibles peligros futuros.</div></details>
+          <details style="margin-bottom:8px"><summary><strong>¿Qué hace el GABA?</strong></summary><div class="small" style="margin-top:6px">GABA es el principal neurotransmisor inhibidor. Potenciar GABA suele reducir la excitabilidad neuronal.</div></details>
+          <details style="margin-bottom:8px"><summary><strong>¿Por qué la serotonina tiene efectos contradictorios?</strong></summary><div class="small" style="margin-top:6px">Porque existen distintas vías y receptores (5HT-1A, 2A, etc.) con efectos diferentes según la región cerebral.</div></details>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:420px">
+        <div><span class="cloud-title">Mini-quiz</span><div class="small">Refuerza lo aprendido</div></div>
+        <div style="margin-top:12px">
+          <div id="quizQuestion" style="font-weight:700">¿Qué estructura se asocia con alarma y respuestas de miedo?</div>
+          <div class="opts" id="opts"></div>
+          <div id="quizFeedback" style="margin-top:10px" class="small"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+            <button id="nextBtn" style="padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Material educativo • Resumen basado en literatura • No sustituye evaluación clínica.
+    </footer>
+  </div>
+
+<script>
+  // ---------- Interactividad: regiones ----------
+  document.querySelectorAll('.region').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const name = el.dataset.name || 'Región';
+      const txt = el.dataset.txt || '';
+      document.getElementById('regionTitle').textContent = name;
+      document.getElementById('regionText').textContent = txt;
+      // small pulse
+      el.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+    });
+  });
+
+  // ---------- sliders -> update badges & gauge ----------
+  const na = document.getElementById('na');
+  const ht = document.getElementById('ht');
+  const gaba = document.getElementById('gaba');
+  const naBadge = document.getElementById('naBadge');
+  const htBadge = document.getElementById('htBadge');
+  const gabaBadge = document.getElementById('gabaBadge');
+  const scoreText = document.getElementById('scoreText');
+  const gaugeArc = document.getElementById('gaugeArc');
+
+  function polarToCartesian(cx,cy,r,angleDeg){ const a=(angleDeg-90)*Math.PI/180; return {x:cx + r*Math.cos(a), y:cy + r*Math.sin(a)}; }
+  function describeArc(cx,cy,r,startAngle,endAngle){
+    const start = polarToCartesian(cx,cy,r,endAngle);
+    const end = polarToCartesian(cx,cy,r,startAngle);
+    const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+    return ["M", start.x, start.y, "A", r, r, 0, largeArcFlag, 0, end.x, end.y].join(" ");
+  }
+
+  function computeScore(){
+    const naV = Number(na.value), htV = Number(ht.value), gabaV = Number(gaba.value);
+    // simple didactic formula (not clinical)
+    const raw = Math.round(0.5*naV + 0.3*htV - 0.7*gabaV + 50);
+    return Math.max(0,Math.min(100,raw));
+  }
+
+  function renderGauge(){
+    naBadge.textContent = na.value;
+    htBadge.textContent = ht.value;
+    gabaBadge.textContent = gaba.value;
+    const score = computeScore();
+    scoreText.textContent = score;
+    // gauge arc: map score 0..100 to angle start= -180 (left) to 0 (right) => convert to 180..0
+    const angle = 180 - (score/100)*180;
+    const path = describeArc(100,100,76,180, angle);
+    gaugeArc.setAttribute('d', path);
+    // color interpolation: green->yellow->red using H from 140 to 0
+    const hue = Math.round(140 - (score/100)*140);
+    gaugeArc.setAttribute('stroke', 'hsl('+hue+',80%,45%)');
+  }
+
+  [na,ht,gaba].forEach(s => s.addEventListener('input', renderGauge));
+  renderGauge();
+
+  // ---------- quiz ----------
+  const quiz = [
+    { q: '¿Cuál estructura se asocia directamente con la respuesta de alarma y miedo?', opts:['Hipocampo','Amígdala','Corteza visual'], ok:1, info:'La amígdala integra señales y genera respuestas de alarma.' },
+    { q: 'El GABA es...', opts:['Un neurotransmisor inhibidor clave','Una hormona del estrés','Un canal de sodio'], ok:0, info:'GABA es el principal inhibidor; su déficit se asocia a ansiedad.' },
+    { q: 'La sustancia gris periacueductal (PAG) se relaciona con...', opts:['Memoria episódica','Escape y congelamiento','Lenguaje'], ok:1, info:'La PAG organiza patrones defensivos ante peligro inminente.' }
+  ];
+  let qIdx = 0;
+  const optsEl = document.getElementById('opts');
+  const qTitle = document.getElementById('quizQuestion');
+  const feedback = document.getElementById('quizFeedback');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function renderQuiz(){
+    const Q = quiz[qIdx];
+    qTitle.textContent = (qIdx+1)+'. '+Q.q;
+    optsEl.innerHTML = '';
+    feedback.textContent = '';
+    Q.opts.forEach((o,i)=>{
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o;
+      b.addEventListener('click', ()=>{
+        Array.from(optsEl.children).forEach(n=>n.classList.remove('correct','wrong'));
+        if(i===Q.ok){ b.classList.add('correct'); feedback.textContent = '¡Correcto! '+Q.info; }
+        else { b.classList.add('wrong'); feedback.textContent = 'Incorrecto. '+Q.info; }
+      });
+      optsEl.appendChild(b);
+    });
+  }
+  nextBtn.addEventListener('click', ()=>{ qIdx = (qIdx+1)%quiz.length; renderQuiz(); });
+  renderQuiz();
+
+  // small accessibility: keyboard focus for regions
+  document.querySelectorAll('.region').forEach((el,i)=>{
+    el.setAttribute('tabindex','0');
+    el.addEventListener('keydown', (ev)=>{
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); el.click(); }
+    });
+  });
+
+  // optional: remember last selected region in localStorage
+  const last = localStorage.getItem('na_selected_region');
+  if(last){
+    const el = document.getElementById(last);
+    if(el) el.click();
+  }
+  document.querySelectorAll('.region').forEach(el=>{
+    el.addEventListener('click', ()=> localStorage.setItem('na_selected_region', el.id));
+  });
+
+  // responsive tweaks (if screen narrow, scroll to gauge when slider changed)
+  [na,ht,gaba].forEach(s=>{
+    s.addEventListener('change', ()=>{
+      if(window.innerWidth < 700){
+        document.getElementById('gaugeSvg').scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    });
+  });
+</script>
+</body>
+</html>

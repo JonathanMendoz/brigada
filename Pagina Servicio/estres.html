@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Neurobiología del Estrés</title>
+<style>
+  body{margin:0;font-family:Inter,system-ui,Arial;
+    background:linear-gradient(180deg,#ecfdf5,#d1fae5);color:#064e3b}
+  .container{max-width:1100px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+  header{display:flex;justify-content:space-between;align-items:center}
+  .logo{background:linear-gradient(135deg,#10b981,#14b8a6);
+    width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  h1{margin:0}
+  .section{background:#fff;padding:16px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,0.1)}
+  .cloud-title{display:inline-block;padding:6px 12px;border-radius:999px;background:#d1fae5;font-weight:700}
+  /* personaje */
+  .concepto{display:flex;align-items:center;gap:14px;cursor:pointer}
+  .concepto img{width:90px;border-radius:50%}
+  .bubble{background:#bbf7d0;padding:10px;border-radius:12px;display:none}
+  /* fases */
+  .fases{display:flex;gap:12px;flex-wrap:wrap}
+  .fase{flex:1;min-width:220px;padding:14px;border-radius:12px;background:#f0fdf4;cursor:pointer;transition:all .3s;box-shadow:0 4px 10px rgba(0,0,0,0.05)}
+  .fase:hover{transform:scale(1.05);background:#a7f3d0}
+  .extra{display:none;margin-top:10px;color:#065f46}
+  /* flip cards */
+  .flip-grid{display:flex;gap:16px;flex-wrap:wrap}
+  .flip{perspective:1000px;flex:1;min-width:220px}
+  .inner{position:relative;width:100%;height:160px;text-align:center;transition:transform .6s;transform-style:preserve-3d}
+  .flip:hover .inner{transform:rotateY(180deg)}
+  .front,.back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px}
+  .front{background:#6ee7b7;color:#064e3b;font-weight:600}
+  .back{background:#10b981;color:#fff;transform:rotateY(180deg)}
+  /* sintomas */
+  .symptoms{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .symptoms button{padding:10px 16px;border:0;border-radius:8px;background:#059669;color:#fff;cursor:pointer}
+  #symptomText{margin-top:10px;font-weight:600}
+  /* acordeon */
+  details{margin:8px 0;padding:6px;background:#d1fae5;border-radius:8px}
+  summary{cursor:pointer;font-weight:600}
+  /* hormonas */
+  .hormonas{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .hormonas button{padding:8px 14px;border:0;border-radius:8px;background:#34d399;color:#fff;cursor:pointer}
+  #hormonaInfo{margin-top:10px;font-weight:600;color:#065f46}
+  /* videos */
+  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  iframe{width:100%;height:200px;border-radius:12px;border:0}
+  /* quiz */
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .opt{padding:10px;border-radius:8px;border:1px solid #a7f3d0;background:#fff;cursor:pointer}
+  .opt.correct{background:rgba(34,197,94,0.2)}
+  .opt.wrong{background:rgba(239,68,68,0.2)}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="logo">NE</div>
+      <div>
+        <h1>Neurobiología del Estrés</h1>
+        <small>Interactivo y visual</small>
+      </div>
+    </div>
+    <a href="inicio.html">⬅ Menú</a>
+  </header>
+
+  <!-- Concepto -->
+  <section class="section">
+    <span class="cloud-title">Concepto</span>
+    <div class="concepto" onclick="showConcept()">
+      <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="niño estresado">
+      <div class="bubble" id="conceptBubble">
+        El estrés es la respuesta del organismo ante una amenaza real o percibida que altera la homeostasis. Puede ser útil (agudo) o dañino (crónico).
+      </div>
+    </div>
+  </section>
+
+  <!-- Fases -->
+  <section class="section">
+    <span class="cloud-title">Fases del Estrés</span>
+    <div class="fases">
+      <div class="fase" onclick="toggle(this)">
+        <h3>Alarma</h3>
+        <p>Adrenalina ↑</p>
+        <div class="extra">Reacción inmediata: taquicardia, hipervigilancia.</div>
+      </div>
+      <div class="fase" onclick="toggle(this)">
+        <h3>Resistencia</h3>
+        <p>Cortisol ↑</p>
+        <div class="extra">Mantiene energía. Si se prolonga → fatiga.</div>
+      </div>
+      <div class="fase" onclick="toggle(this)">
+        <h3>Agotamiento</h3>
+        <p>Fallo de sistemas</p>
+        <div class="extra">Aparecen enfermedades y trastornos mentales.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ejemplos de causas -->
+  <section class="section">
+    <span class="cloud-title">Ejemplos de causas</span>
+    <div class="flip-grid">
+      <div class="flip">
+        <div class="inner">
+          <div class="front">Exámenes</div>
+          <div class="back">Estrés académico por presión de rendimiento.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <div class="front">Trabajo</div>
+          <div class="back">Sobrecarga laboral y falta de descanso.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <div class="front">Problemas familiares</div>
+          <div class="back">Conflictos o pérdidas importantes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Síntomas -->
+  <section class="section">
+    <span class="cloud-title">Síntomas</span>
+    <div class="symptoms">
+      <button onclick="showSymptom('fis')">Fisiológicos</button>
+      <button onclick="showSymptom('cog')">Cognitivos</button>
+      <button onclick="showSymptom('con')">Conductuales</button>
+    </div>
+    <div id="symptomText"></div>
+  </section>
+
+  <!-- Factores de riesgo -->
+  <section class="section">
+    <span class="cloud-title">Factores de riesgo</span>
+    <details><summary>Estrés crónico</summary><p>Acumulación de estrés sin descanso adecuado.</p></details>
+    <details><summary>Ambiente hostil</summary><p>Violencia, trabajo tóxico o falta de apoyo social.</p></details>
+    <details><summary>Factores genéticos</summary><p>Diferencias individuales en receptores de cortisol.</p></details>
+  </section>
+
+  <!-- Alteraciones neuroendocrinas -->
+  <section class="section">
+    <span class="cloud-title">Alteraciones neuroendocrinas</span>
+    <div class="hormonas">
+      <button onclick="showHormona('cortisol')">Cortisol</button>
+      <button onclick="showHormona('adrenalina')">Adrenalina</button>
+      <button onclick="showHormona('noradrenalina')">Noradrenalina</button>
+    </div>
+    <div id="hormonaInfo">Haz clic en una hormona</div>
+  </section>
+
+  <!-- Videos -->
+  <section class="section">
+    <span class="cloud-title">Videos recomendados</span>
+    <div class="videos">
+      <iframe src="https://www.youtube.com/embed?listType=search&list=neurobiologia del estres" title="Estrés 1"></iframe>
+      <iframe src="https://www.youtube.com/embed?listType=search&list=estres cronico y salud" title="Estrés 2"></iframe>
+      <iframe src="https://www.youtube.com/embed?listType=search&list=fases del estres" title="Estrés 3"></iframe>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="section">
+    <span class="cloud-title">Mini-quiz</span>
+    <div id="quizQ" style="font-weight:700">Pregunta aquí</div>
+    <div class="opts" id="quizOpts"></div>
+    <div class="small" id="feedback"></div>
+  </section>
+</div>
+
+<script>
+function showConcept(){ document.getElementById('conceptBubble').style.display='block'; }
+function toggle(el){ el.querySelector('.extra').classList.toggle('extra'); }
+function showSymptom(type){
+  let txt="";
+  if(type==='fis') txt="Taquicardia, sudoración, tensión muscular.";
+  if(type==='cog') txt="Preocupación, pensamientos de peligro, dificultad de concentración.";
+  if(type==='con') txt="Evitación, inquietud, bajo rendimiento.";
+  document.getElementById('symptomText').textContent=txt;
+}
+function showHormona(h){
+  const info={
+    cortisol:"Mantiene energía, pero en exceso daña hipocampo.",
+    adrenalina:"Aumenta frecuencia cardíaca y alerta inmediata.",
+    noradrenalina:"Mejora vigilancia, pero su exceso causa ansiedad."
+  };
+  document.getElementById('hormonaInfo').textContent=info[h];
+}
+// quiz
+const quiz=[
+ {q:"Hormona clave en fase de resistencia",opts:["Cortisol","Adrenalina","GABA"],ok:0},
+ {q:"Qué le ocurre al hipocampo en estrés crónico",opts:["Se atrofia","Aumenta","No cambia"],ok:0},
+ {q:"Cuál es la primera fase del estrés",opts:["Resistencia","Agotamiento","Alarma"],ok:2}
+];
+let qi=0;
+function renderQuiz(){
+  const Q=quiz[qi];
+  document.getElementById('quizQ').textContent=(qi+1)+". "+Q.q;
+  const optsEl=document.getElementById('quizOpts');optsEl.innerHTML='';
+  Q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.textContent=o;b.className='opt';
+    b.onclick=()=>{ if(i===Q.ok){b.classList.add('correct');feedback.textContent="Correcto!";} else{b.classList.add('wrong');feedback.textContent="Incorrecto";}};
+    optsEl.appendChild(b);
+  });
+}
+renderQuiz();
+</script>
+</body>
+</html>

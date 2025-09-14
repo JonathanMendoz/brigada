@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Neurobiología de la Depresión</title>
+<style>
+  body{margin:0;font-family:Inter,system-ui,Arial;
+    background:linear-gradient(180deg,#fdf2f8,#fee2e2);color:#1e293b}
+  .container{max-width:1100px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+  header{display:flex;justify-content:space-between;align-items:center}
+  .logo{background:linear-gradient(135deg,#f43f5e,#fb923c);
+    width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  h1{margin:0}
+  .section{background:#fff;padding:16px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,0.1)}
+  .cloud-title{display:inline-block;padding:6px 12px;border-radius:999px;background:#fee2e2;font-weight:700}
+  /* personaje */
+  .concepto{display:flex;align-items:center;gap:14px;cursor:pointer}
+  .concepto img{width:90px;border-radius:50%}
+  .bubble{background:#fce7f3;padding:10px;border-radius:12px;display:none}
+  /* flip cards */
+  .flip-grid{display:flex;gap:16px;flex-wrap:wrap}
+  .flip{perspective:1000px;flex:1;min-width:220px}
+  .inner{position:relative;width:100%;height:160px;text-align:center;transition:transform .6s;transform-style:preserve-3d}
+  .flip:hover .inner{transform:rotateY(180deg)}
+  .front,.back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px}
+  .front{background:#fecaca}
+  .back{background:#fca5a5;transform:rotateY(180deg);color:#fff}
+  /* sintomas buttons */
+  .symptoms{display:flex;gap:10px;flex-wrap:wrap}
+  .symptoms button{padding:10px 16px;border:0;border-radius:8px;background:#f87171;color:#fff;cursor:pointer}
+  .symptoms p{margin:6px 0}
+  /* acordeon */
+  details{margin:8px 0;padding:6px;background:#ffe4e6;border-radius:8px}
+  summary{cursor:pointer;font-weight:600}
+  /* hormonas */
+  .hormonas{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .hormonas button{padding:8px 14px;border:0;border-radius:8px;background:#fb7185;color:#fff;cursor:pointer}
+  #hormonaInfo{margin-top:10px;font-weight:600;color:#9f1239}
+  /* videos */
+  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  iframe{width:100%;height:200px;border-radius:12px;border:0}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="logo">ND</div>
+      <div>
+        <h1>Neurobiología de la Depresión</h1>
+        <small>Interactivo y visual</small>
+      </div>
+    </div>
+    <a href="inicio.html">⬅ Menú</a>
+  </header>
+
+  <!-- Concepto -->
+  <section class="section">
+    <span class="cloud-title">Concepto</span>
+    <div class="concepto" onclick="showConcept()">
+      <img src="https://cdn-icons-png.flaticon.com/512/921/921071.png" alt="niño triste">
+      <div class="bubble" id="conceptBubble">
+        La depresión es un trastorno mental caracterizado por tristeza persistente, pérdida de interés y alteraciones en neurotransmisores y hormonas.
+      </div>
+    </div>
+  </section>
+
+  <!-- Causas / ejemplos -->
+  <section class="section">
+    <span class="cloud-title">¿Por qué aparece?</span>
+    <div class="flip-grid">
+      <div class="flip">
+        <div class="inner">
+          <div class="front">Estrés crónico</div>
+          <div class="back">↑ Cortisol daña el hipocampo y altera emociones.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <div class="front">Genética</div>
+          <div class="back">Polimorfismo en transportador de serotonina.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <div class="front">Factores ambientales</div>
+          <div class="back">Duelo, aislamiento, problemas sociales.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Síntomas -->
+  <section class="section">
+    <span class="cloud-title">Síntomas</span>
+    <div class="symptoms">
+      <button onclick="showSymptom('psiq')">Psíquicos</button>
+      <button onclick="showSymptom('cog')">Cognitivos</button>
+      <button onclick="showSymptom('som')">Somáticos</button>
+    </div>
+    <div id="symptomText"></div>
+  </section>
+
+  <!-- Factores de riesgo -->
+  <section class="section">
+    <span class="cloud-title">Factores de riesgo</span>
+    <details><summary>Estrés crónico</summary><p>Principal desencadenante, activa eje HPA.</p></details>
+    <details><summary>Genética</summary><p>Variantes genéticas aumentan vulnerabilidad.</p></details>
+    <details><summary>Infancia difícil</summary><p>Traumas tempranos predisponen a depresión adulta.</p></details>
+  </section>
+
+  <!-- Alteraciones neuroendocrinas -->
+  <section class="section">
+    <span class="cloud-title">Alteraciones neuroendocrinas</span>
+    <div class="hormonas">
+      <button onclick="showHormona('cortisol')">Cortisol</button>
+      <button onclick="showHormona('serotonina')">Serotonina</button>
+      <button onclick="showHormona('dopamina')">Dopamina</button>
+      <button onclick="showHormona('tiroides')">Tiroides</button>
+    </div>
+    <div id="hormonaInfo">Haz clic en una hormona</div>
+  </section>
+
+  <!-- Videos -->
+  <section class="section">
+    <span class="cloud-title">Videos recomendados</span>
+    <div class="videos">
+      <iframe src="https://www.youtube.com/embed?listType=search&list=neurobiologia de la depresion" title="Video 1"></iframe>
+      <iframe src="https://www.youtube.com/embed?listType=search&list=neurotransmisores depresion" title="Video 2"></iframe>
+      <iframe src="https://www.youtube.com/embed?listType=search&list=estres y depresion" title="Video 3"></iframe>
+    </div>
+  </section>
+</div>
+
+<script>
+function showConcept(){
+  document.getElementById('conceptBubble').style.display='block';
+}
+function showSymptom(type){
+  let txt="";
+  if(type==='psiq') txt="Tristeza, desesperanza, anhedonia.";
+  if(type==='cog') txt="Problemas de memoria, atención y toma de decisiones.";
+  if(type==='som') txt="Insomnio, fatiga, dolores corporales.";
+  document.getElementById('symptomText').innerHTML="<p>"+txt+"</p>";
+}
+function showHormona(h){
+  const info={
+    cortisol:"Elevado en depresión → daña hipocampo.",
+    serotonina:"Disminuye → tristeza, ansiedad.",
+    dopamina:"Baja → pérdida de motivación y placer.",
+    tiroides:"Hipotiroidismo subclínico frecuente."
+  };
+  document.getElementById('hormonaInfo').textContent=info[h];
+}
+</script>
+</body>
+</html>
